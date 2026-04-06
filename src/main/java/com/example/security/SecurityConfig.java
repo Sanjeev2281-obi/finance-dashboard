@@ -31,11 +31,11 @@ public class SecurityConfig {
     .authorizeHttpRequests(auth -> auth
         .requestMatchers("/api/auth/**").permitAll()
         .requestMatchers(HttpMethod.GET, "/api/records/dashboard").authenticated()
-        .requestMatchers(HttpMethod.DELETE, "/api/records/**").hasAuthority("ADMIN")
-        .requestMatchers(HttpMethod.POST, "/api/records/**").hasAnyAuthority("ANALYST", "ADMIN")
-        .requestMatchers(HttpMethod.PUT, "/api/records/**").hasAnyAuthority("ANALYST", "ADMIN")
+        .requestMatchers(HttpMethod.DELETE, "/api/records/**").hasRole("ADMIN")
+        .requestMatchers(HttpMethod.POST, "/api/records/**").hasAnyRole("ANALYST", "ADMIN")
+        .requestMatchers(HttpMethod.PUT, "/api/records/**").hasAnyRole("ANALYST", "ADMIN")
         .requestMatchers(HttpMethod.GET, "/api/records/**").authenticated()
-        .requestMatchers("/api/users/**").hasAuthority("ADMIN")
+        .requestMatchers("/api/users/**").hasRole("ADMIN")
         .anyRequest().authenticated()
     )
     .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

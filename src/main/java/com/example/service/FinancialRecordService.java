@@ -55,6 +55,7 @@ public class FinancialRecordService {
     }
 
     public FinancialRecordDto.Response updateRecord(Long id, FinancialRecordDto.Request request) {
+        System.out.println(">>> Auth: " + SecurityContextHolder.getContext().getAuthentication());
         FinancialRecord record = getRecordById(id);
         checkWriteAccess(record);
         record.setDescription(request.getDescription());
